@@ -1,30 +1,36 @@
-# 一式 · YiShi 离线资源
+# 一式 YiShi · Windows 资源
 
-这里存放一式按需使用的翻译模型、识别和朗读资源、语种词表、公共外观及其校验信息。适用于一式资源格式 1.0.0，当前共 40 个按需资源包。
+这是 Windows x64 版一式 1.0.0 的资源仓库。需要安装软件时请到 [一式程序仓库](https://github.com/lechrqun/YiShi) 的 Releases 选择 Windows 安装包。这里的 ZIP 供安装器和资源管理读取。
 
-**这里只提供资源。** 请在一式的安装向导或「资源管理」中按需选择。GitHub 自动生成的仓库压缩包只含清单和说明。此仓库不提供一式客户端、安装器或用户资料。
+## 正常使用
 
-## 如何获取
+先选轻量中英或中英通话。安装器会下载需要的组件、验证大小和 SHA-256、安装到选定目录，重复安装会检查并复用已就绪的资源。中断后保留原位置重试。需要手动指定时，可以选一个资源 ZIP，或者将含有资源包的 Resources 文件夹拖入安装页。常规 ZIP 请勿改名、拆开或混用不同版本。
 
-[查看 1.0.0 资源附件](https://github.com/lechrqun/YiShi-Resources/releases/tag/resources-1.0.0) · [文件摘要](SHA256SUMS) · [模型来源](models.lock.json) · [第三方声明](notices/README.md)
+[下载资源](https://github.com/lechrqun/YiShi-Resources/releases/tag/resources-1.0.0) · [逐项技术清单](资源清单.tsv) · [校验值](SHA256SUMS) · [模型来源](models.lock.json) · [许可与第三方声明](notices/README.md)
+
+## 41 件发布附件
 
 | 资源 | 用途 |
 | --- | --- |
-| core-online | Windows 本地运行环境和基础数据 |
-| lang-* | 15 种语言或书写形式的专用词表 |
-| pair、multi | 中英双向和其他语种的翻译模型 |
-| ocr-* | 屏幕文字识别 |
-| listen | 本地语音识别 |
-| voice-en、voice-zh、voice-zh-plus | 中英文朗读和额外中文角色 |
-| poly | 额外语种朗读，适用下方专门条款 |
-| classic、stars、pet* | 12 组公共外观，包含 26 款经典、卡通、星图及节日外观 |
+| core-online | 供本机 Python 引擎使用的环境。另需两个固定来源的 PyPI wheel，见下文。 |
+| pair、multi | OPUS-MT 中英双向模型、SMaLL-100 多语言模型，使用 CTranslate2 推理和 SentencePiece 分词。 |
+| listen | 基础语音识别。Whisper 将声音转成文字，Silero VAD 辅助判断停顿。 |
+| voice-en、voice-zh、poly、voice-zh-plus | 英文、中文、多语种和人物语音。多语种模型受独立许可和使用限制约束。 |
+| ocr-en、ocr-cjk、ocr-ko、ocr-latin、ocr-eslav | 支持不同文字的 OCR 组件，识别屏幕图像中的字。 |
+| lang-* | 15 种语言配置。简体中文与繁体中文分列。 |
+| classic、stars、pet0 至 pet9 | 外观与动作资源。 |
+| hearing-small | 影视增强识别，单独选装。 |
 
-软件按内置清单核验大小与 SHA-256。Windows 核心包另需从 PyPI 的文件服务获取两个已锁定版本的依赖包，macOS 所用的上游运行环境和依赖按对应清单单独获取。手工混用其他版本文件可能导致校验失败。请保留文件名和压缩格式。
+40 组常规资源与 1 个增强包合计 **3,480,952,575 字节**。每行的下载字节和解包字节不一定相同。安装后的核心组件还包含来自外部 wheel 的指定文件。程序端的 `src/online-assets.tsv`、`src/resource-index.tsv` 与 `src/FilmHearing.cs` 共同决定接受的资源版本。
 
-## 许可和使用限制
+### 不在这 41 个附件里的组件
 
-各模型、数据与组件按各自许可提供。仓库中的通用许可文本不能替代第三方许可。原创词条和公共外观按附带的 [GPL-3.0-only](LICENSE) 提供，所含第三方素材适用其自身条款。请查阅[语音与词典说明](notices/VOICE.md)和[月面资料署名](notices/MOON.md)。
+- 安装核心环境时，客户端根据固定来源和摘要从 files.pythonhosted.org 取得 [msvc-runtime 14.51.36231](https://pypi.org/project/msvc-runtime/14.51.36231/) 和 [sentencepiece 0.2.3](https://pypi.org/project/sentencepiece/0.2.3/) 的 CPython 3.12 Windows x64 wheel。只读取所需内容，不向系统 Python 安装依赖。
+- 支持 NVIDIA 独显的设备可另行选装 cuBLAS 12.8.4.1。影片导出按需使用独立 FFmpeg 9.0.2 Essentials。发送译声需要另行准备可用的虚拟麦克风。请查阅各自的来源和许可。
+- 本仓库不托管个人录音、截图、账号数据、密钥、安装器、调试日志或内部审阅包。
 
-**Supertonic 3 专门条款**　下载、使用或再分发 poly 包中模型及衍生模型即须遵守 [BigScience Open RAIL-M 许可全文](notices/Supertonic-3-OpenRAIL.txt)。该许可第 5 条及附件 A 的全部用途限制是使用和分发该模型的必要条件。再分发者须向下游提供同一许可，告知这些用途限制并将其作为可执行条款纳入下游使用与分发约定。不同意这些限制时请不要获取或使用该组件。其他语种的基础朗读可独立选择。
+## 核对与维护
 
-仅在已获授权的范围内使用资源。合成声音不代表真人发声。
+在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath .\YiShi-1.0.0-pair.zip`，将结果与本仓库的 SHA256SUMS 对照。更换同名附件可能改变 GitHub 资产编号，先同步程序端清单、完成兼容性验收，再清理无人依赖的旧文件。请避免把重新压缩的文件当作原发布文件。
+
+程序自己的代码按 [GPL-3.0-only](LICENSE) 提供。模型、词典、语音和运行库以各自条款为准，尤其请阅读 [语音组件与分发须知](notices/VOICE.md) 和 [Supertonic 3 使用限制](notices/Supertonic-3-OpenRAIL.txt)。

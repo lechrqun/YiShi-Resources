@@ -1,6 +1,6 @@
 # 一式使用的本地模型与组件
 
-本目录记录一式按需资源的来源及许可。模型的下载地址、版本和摘要见 [models.lock.json](../models.lock.json)。
+应用在资源管理中按需安装引擎、模型和外观，运行时读取已安装的本机资源。Windows 资源位置由安装时选择，可在资源管理中核对，当前版本子目录为 1.0.0。模型的仓库提交、下载地址、文件大小和 SHA-256 摘要见 [models.lock.json](../models.lock.json)。本项目没有重新训练翻译或识别模型。量化、格式转换由下列上游仓库完成。应用另有文字筛选、词表、显示和缓存处理。
 
 ## 语音、朗读和英文词典
 
@@ -20,7 +20,7 @@
 
 ## 动作、美术与圣诞音乐
 
-一式的公共外观使用 OpenAI 图像工具及豆包辅助创作，另经选片、抠像、逐帧检查和程序绘制。圣诞主题内的 SnowLetter.wav 为 Sound 为本项目生成的短配乐。
+一式的原创角色、场景和动作使用 OpenAI 图像工具及豆包辅助创作，另经选片、抠像、逐帧检查和程序绘制。一式的外观与动作按需从资源仓库下载，主程序源码含目录预览图与效果代码。圣诞主题资源包内的 `SnowLetter.wav` 是由 Sound 为本项目生成的短配乐。开发者另行提供的个人音轨、外部角色素材及私人画册不在发行包内。替换或再发布相关素材前，请核对来源、使用范围及适用条款。
 
 ## 月面数据
 
@@ -28,9 +28,10 @@
 
 ## 运行库
 
-Python 3.12 的许可在 `core` 资源包的 `engine/LICENSE.txt`。NumPy、OpenCV、ONNX Runtime、PyYAML、Protobuf、FlatBuffers 及 Packaging 的许可或第三方声明保留在该资源包的 `engine/Lib` 下各组件和相应 dist-info 目录。应用使用 CPU 推理。CTranslate2 附带的 Intel OpenMP 动态库与 [intel-openmp 2025.3.0](https://pypi.org/project/intel-openmp/2025.3.0/) 的 Windows x64 版本摘要一致，见 [Intel 许可](Intel-OpenMP.txt)。不打包 CUDA 或 cuDNN 运行库。
+Python 3.12 的许可在 `core` 资源包的 `engine/LICENSE.txt`。NumPy、OpenCV、ONNX Runtime、PyYAML、Protobuf、FlatBuffers 及 Packaging 的许可或第三方声明保留在该资源包的 `engine/Lib` 下各组件和相应 dist-info 目录。应用支持 CPU 推理，满足条件时部分任务可选 GPU。CTranslate2 附带的 Intel OpenMP 动态库与 [intel-openmp 2025.3.0](https://pypi.org/project/intel-openmp/2025.3.0/) 的 Windows x64 版本摘要一致，见 [Intel 许可](Intel-OpenMP.txt)。不打包 CUDA 或 cuDNN 运行库。
 
-Windows 依赖从上游 [msvc-runtime 14.51.36231](https://pypi.org/project/msvc-runtime/14.51.36231/) 和 [SentencePiece 0.2.3](https://pypi.org/project/sentencepiece/0.2.3/) 的 PyPI 发行包按需获取，相关文件未随核心 ZIP 分发。请参阅[上游说明](MSVC-runtime.txt)和[微软组件条款](https://learn.microsoft.com/visualstudio/releases/2022/redistribution)。
+Windows x64 的 C++ 运行时文件来自 [msvc-runtime 14.51.36231](https://pypi.org/project/msvc-runtime/14.51.36231/)，仅从固定的 PyPI wheel 中提取并校验所需的原始二进制文件。见 [wheel 随附说明](MSVC-runtime.txt) 和 [Microsoft 可分发组件条款](https://learn.microsoft.com/visualstudio/releases/2022/redistribution)。微软组件有独立的再分发条件，公开发版前请确认适用的 Visual Studio 许可覆盖分发行为。
 
+安装包由 [NSIS 3.13](https://nsis.sourceforge.io/) 生成，采用 LZMA 固实压缩，见 [工具及组件许可](NSIS.txt)。构建过程使用的 uv 和生成演示视频所用的 FFmpeg 可执行文件没有随应用分发。
 
 许可文本包括 [Apache 2.0](Apache-2.0.txt)、[CC BY 4.0](CC-BY-4.0.txt)、[CTranslate2 MIT](CTranslate2-MIT.txt) 和 [SMaLL-100 MIT](SMaLL-100-MIT.txt)。
