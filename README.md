@@ -1,4 +1,4 @@
-# 一式 YiShi · Windows 资源
+# 一式 YiShi 1.0.0 正式版 · Windows 资源
 
 这是 Windows x64 版一式 1.0.0 的资源仓库。需要安装软件时请到 [一式程序仓库](https://github.com/lechrqun/YiShi) 的 Releases 选择 Windows 安装包。这里的 ZIP 供安装器和资源管理读取。
 
