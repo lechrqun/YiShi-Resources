@@ -38,4 +38,4 @@ The Supertonic 3 model in this distribution is subject to the BigScience Open RA
 - 语音模型来自 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice)、[Qwen3-TTS Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) 和 [Qwen3-TTS Tokenizer](https://huggingface.co/Qwen/Qwen3-TTS-Tokenizer-12Hz)。开发时使用 [Serveurperso 的 GGUF 转换](https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF/tree/b7ee2e8c7459c3bea99da23e3d178125a7d1713c)，语音生成模型为 Q4_K_M，编解码模型为 Q8_0。见 [Apache 2.0](Apache-2.0.txt)。
 - 用户可单独选择的 `voice-zh-plus/natural` 只包含 CustomVoice 和 Tokenizer 的上述量化文件及 CPU 运行库，不包含 Base。学习页只会调用四个预设。未提供任何导入参考录音的入口。
 - 运行库在本机从 [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp/tree/f7e9ad57e01b2fb6a3f55785d683e09a19cc0153) 和 [ggml](https://github.com/ServeurpersoCom/ggml/tree/9b044a1dabb929ba14444fab3fdff5ddebe067ee) 编译。可选组件内包括两份 MIT 许可、MinGW-w64 与 winpthreads 许可、GCC 运行库例外和 GPL-3.0 文本。
-- 这些可选文件的大小和 SHA-256 见本试用版的 [模型清单](../models.lock.json)。运行前还会核对可选组件中的三份二进制文件。若设备条件或校验不符，本次朗读回到基础模型。
+- 这些可选文件的大小和 SHA-256 见一式 1.0.0 的 [模型清单](../models.lock.json)。运行前还会核对可选组件中的三份二进制文件。若设备条件或校验不符，本次朗读回到基础模型。
